@@ -383,7 +383,7 @@ let shrineAuto = false,
 const holdings = { iron: 0, herbs: 0, lanternCharms: 0 };
 const NPCS = [
   { id: "tavi", name: "Tavi", x: 1000, y: 720, color: "#b79ab6" },
-  { id: "iori", name: "Iori", x: 1360, y: 625, color: "#91bdba" },
+  { id: "iori", name: "Iori", x: 1180, y: 680, color: "#91bdba" },
   { id: "jun", name: "Master Jun", x: 1330, y: 960, color: "#e3b566" },
   { id: "lantern", name: "Ancient Lantern", x: 1440, y: 800, color: "#f8d589" },
   { id: "gate", name: "Whisperwood Road", x: 1330, y: 275, color: "#a5d1c0" },
@@ -744,7 +744,7 @@ function enterVillage(fresh) {
   actors = [];
   hero.x = 880;
   hero.y = 755;
-  if (!inVillageGround(hero.x, hero.y)) [hero.x, hero.y] = [900, 800];
+  [hero.x, hero.y] = villagePushOut(...(!inVillageGround(hero.x, hero.y) ? [900, 800] : [hero.x, hero.y]));
   hero.mp = hero.maxmp;
   camera.x = clamp(hero.x - W / 2, 0, 2280 - W);
   camera.y = clamp(hero.y - H / 2, 0, 1350 - H);
@@ -1132,7 +1132,10 @@ function interactGoal() {
   if (hyp(g.x - hero.x, g.y - hero.y) < 205) {
     villageInteractTarget(g.id);
   } else {
-    input.moveTo = { x: g.x, y: g.y };
+    {
+      const [sx, sy] = villageStandAt(g);
+      input.moveTo = { x: sx, y: sy };
+    }
     autoNpc = g.id;
   }
 }
@@ -1153,7 +1156,7 @@ function inVillageGround(x, y) {
   return c;
 }
 function nearestVillageGround(x, y) {
-  if (inVillageGround(x, y)) return [x, y];
+  if (inVillageGround(x, y)) return villagePushOut(x, y);
   let best = null,
     bd = 1e9;
   const P = VILLAGE_GROUND;
@@ -1172,23 +1175,108 @@ function nearestVillageGround(x, y) {
   const cx = 1100,
     cy = 800,
     l = hyp(cx - best[0], cy - best[1]) || 1;
-  return [best[0] + ((cx - best[0]) / l) * 14, best[1] + ((cy - best[1]) / l) * 14];
+  return villagePushOut(best[0] + ((cx - best[0]) / l) * 14, best[1] + ((cy - best[1]) / l) * 14);
+}
+const HERO_FOOT = 16;
+const NPC_FOOT = {
+  tavi: { r: 38, north: 80 },
+  iori: { r: 40, north: 90 },
+  jun: { r: 44, north: 100 },
+  lantern: { r: 48, north: 140 },
+  gate: { r: 32, north: 70 },
+};
+function villageFootprints() {
+  const list = NPCS.map((n) => {
+    const f = NPC_FOOT[n.id] || { r: 36, north: 70 };
+    return { id: n.id, x: n.x, y: n.y, r: f.r, north: f.north };
+  });
+  if (villageStep === 2)
+    for (const t of trainingEnemies) if (!t.dead) list.push({ id: "dummy", x: t.x, y: t.y, r: t.r || 32, north: 70 });
+  return list;
+}
+function footHit(e, x, y) {
+  const r = e.r + HERO_FOOT;
+  if (hyp(x - e.x, y - e.y) < r) return true;
+  // tall sprites (lantern post, people) also occupy a corridor north of their feet so Ren cannot hide inside them
+  const north = e.north || 0;
+  return north > 0 && y < e.y && y > e.y - north && Math.abs(x - e.x) < r * 0.55;
+}
+function villageBlocked(x, y, ignore) {
+  if (!inVillageGround(x, y)) return true;
+  for (const e of villageFootprints()) {
+    if (ignore && e.id === ignore) continue;
+    if (footHit(e, x, y)) return true;
+  }
+  return false;
+}
+function villagePushOut(x, y) {
+  if (!villageBlocked(x, y)) return [x, y];
+  // prefer a spot in front (south) of whoever we are inside, then the sides, then a ring search
+  for (const e of villageFootprints()) {
+    if (!footHit(e, x, y)) continue;
+    const need = e.r + HERO_FOOT + 2;
+    const tries = [
+      [e.x, e.y + need],
+      [e.x + need * 0.75, e.y + need * 0.65],
+      [e.x - need * 0.75, e.y + need * 0.65],
+      [e.x + need, e.y],
+      [e.x - need, e.y],
+    ];
+    for (const [px, py] of tries) if (!villageBlocked(px, py)) return [px, py];
+  }
+  for (let rad = 8; rad <= 120; rad += 8)
+    for (let k = 0; k < 16; k++) {
+      const a = (k / 16) * Math.PI * 2,
+        px = x + Math.cos(a) * rad,
+        py = y + Math.sin(a) * rad;
+      if (!villageBlocked(px, py)) return [px, py];
+    }
+  return [x, y];
+}
+function villageStandAt(e) {
+  // pick the nearest free spot around the person or post (prefer in front / south when tied)
+  const f = NPC_FOOT[e.id] || { r: 36, north: 70 };
+  const need = (e.r || f.r) + HERO_FOOT + 6;
+  const dirs = [90, 135, 45, 180, 0, 225, 315, 270]; // south first, north last
+  for (const deg of dirs) {
+    const a = (deg * Math.PI) / 180,
+      px = e.x + Math.cos(a) * need,
+      py = e.y + Math.sin(a) * need;
+    if (!villageBlocked(px, py, e.id)) return [px, py];
+  }
+  return villagePushOut(e.x, e.y + need);
 }
 function villageSegmentClear(x0, y0, x1, y1) {
   const n = Math.ceil(hyp(x1 - x0, y1 - y0) / 18);
-  for (let i = 1; i <= n; i++) if (!inVillageGround(L(x0, x1, i / n), L(y0, y1, i / n))) return false;
+  for (let i = 1; i <= n; i++) if (villageBlocked(L(x0, x1, i / n), L(y0, y1, i / n))) return false;
   return true;
 }
-// Slide along the edge of the ground instead of stopping dead; never leaves the polygon.
+// Slide along the edge of the ground and around people instead of stopping dead.
 function villageStep2(x, y, dx, dy) {
-  if (inVillageGround(x + dx, y + dy)) return [x + dx, y + dy];
-  if (dx && inVillageGround(x + dx, y)) return [x + dx, y];
-  if (dy && inVillageGround(x, y + dy)) return [x, y + dy];
-  return [x, y];
+  const tryAt = (nx, ny) => (!villageBlocked(nx, ny) ? [nx, ny] : null);
+  return tryAt(x + dx, y + dy) || tryAt(x + dx, y) || tryAt(x, y + dy) || (villageBlocked(x, y) ? villagePushOut(x, y) : [x, y]);
 }
-const VILLAGE_WAYPOINTS = [[1330, 520], [1000, 700], [1380, 780], [1000, 1000]];
+const VILLAGE_WAYPOINTS = [[1240, 520], [1420, 520], [1000, 700], [1380, 900], [1000, 1000]];
 function villageAimPoint(tx, ty) {
+  // a destination inside someone's feet (an NPC's exact position) is replaced with a stand-at
+  for (const e of villageFootprints()) {
+    if (hyp(tx - e.x, ty - e.y) < e.r + HERO_FOOT) {
+      [tx, ty] = villageStandAt(e);
+      break;
+    }
+  }
   if (villageSegmentClear(hero.x, hero.y, tx, ty)) return [tx, ty];
+  // walk around anyone standing on the straight line
+  for (const e of villageFootprints()) {
+    const need = e.r + HERO_FOOT + 20;
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2,
+        wx = e.x + Math.cos(a) * need,
+        wy = e.y + Math.sin(a) * need;
+      if (!villageBlocked(wx, wy) && villageSegmentClear(hero.x, hero.y, wx, wy) && villageSegmentClear(wx, wy, tx, ty))
+        return [wx, wy];
+    }
+  }
   for (const [wx, wy] of VILLAGE_WAYPOINTS)
     if (villageSegmentClear(hero.x, hero.y, wx, wy) && villageSegmentClear(wx, wy, tx, ty)) return [wx, wy];
   for (const [wx, wy] of VILLAGE_WAYPOINTS) if (villageSegmentClear(hero.x, hero.y, wx, wy)) return [wx, wy];
@@ -1358,6 +1446,11 @@ function drawNpc(a) {
     }
   }
   ctx.restore();
+}
+function drawNpcLabel(a) {
+  const x = a.x,
+    y = a.y,
+    bounce = Math.sin(time * 2.1 + a.x * 0.01) * 2.1;
   const isTarget = a.id === currentGoal().id,
     ly = a.id === "lantern" ? 46 : 0;
   ctx.save();
@@ -1399,6 +1492,7 @@ function drawVillage() {
   list.push({ y: hero.y, draw: drawRen });
   list.sort((a, b) => a.y - b.y);
   for (const o of list) o.draw();
+  for (const a of NPCS) drawNpcLabel(a);
   ctx.restore();
   for (let i = 0; i < 24; i++) {
     const x = (i * 179 + time * 13 * (i % 2 ? 1 : -1)) % W,
@@ -7233,7 +7327,8 @@ function pointerDown(e) {
       if (hyp(a.x - wx, a.y - 60 - wy) < 110) {
         if (hyp(a.x - hero.x, a.y - hero.y) < 215) villageInteractTarget(a.id);
         else {
-          input.moveTo = { x: a.x, y: a.y };
+          const [sx, sy] = villageStandAt(a);
+          input.moveTo = { x: sx, y: sy };
           autoNpc = a.id;
         }
         return;
