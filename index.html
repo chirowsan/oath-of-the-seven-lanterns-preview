@@ -1577,24 +1577,24 @@ function rot(v, a) {
 // lift: px above the planted foot (airborne), dx: root shift forward, head: head tilt, tail: scarf stream 0..1.
 const P = (o) => Object.assign({ th: [0, 0], kn: [0, 0], ua: [0, 0], el: [0, 0], sa: 150, lean: 0, lift: 0, dx: 0, head: 0, tail: 0.3, flip: 0 }, o);
 // Run cycle chart, 8 keys: near leg leads in 0-3 (contact, down, passing, up), far leg leads in 4-7.
-// Arms swing against the legs; the sword arm (near) trails the blade back and low.
+// Arms swing against the legs; the sword is carried forward and low in the near hand (v3.9b: it used to trail behind him, a reverse grip).
 const RUN_KEYS = [
-  P({ th: [36, -34], kn: [8, 62], ua: [-34, 36], el: [55, 80], sa: 25, lean: 14, lift: 0, tail: 1 }),
-  P({ th: [18, -14], kn: [38, 96], ua: [-18, 20], el: [60, 85], sa: 32, lean: 16, lift: 0, tail: 1 }),
-  P({ th: [-6, 22], kn: [26, 112], ua: [4, -4], el: [65, 90], sa: 38, lean: 14, lift: 0, tail: 1 }),
-  P({ th: [-36, 50], kn: [18, 74], ua: [26, -28], el: [70, 95], sa: 30, lean: 12, lift: 10, tail: 1 }),
-  P({ th: [-34, 36], kn: [62, 8], ua: [36, -34], el: [75, 50], sa: 20, lean: 14, lift: 0, tail: 1 }),
-  P({ th: [-14, 18], kn: [96, 38], ua: [20, -18], el: [70, 55], sa: 25, lean: 16, lift: 0, tail: 1 }),
-  P({ th: [22, -6], kn: [112, 26], ua: [-4, 4], el: [65, 60], sa: 30, lean: 14, lift: 0, tail: 1 }),
-  P({ th: [50, -36], kn: [74, 18], ua: [-28, 26], el: [60, 65], sa: 28, lean: 12, lift: 10, tail: 1 }),
+  P({ th: [36, -34], kn: [8, 62], ua: [-34, 36], el: [55, 80], sa: 150, lean: 14, lift: 0, tail: 1 }),
+  P({ th: [18, -14], kn: [38, 96], ua: [-18, 20], el: [60, 85], sa: 154, lean: 16, lift: 0, tail: 1 }),
+  P({ th: [-6, 22], kn: [26, 112], ua: [4, -4], el: [65, 90], sa: 158, lean: 14, lift: 0, tail: 1 }),
+  P({ th: [-36, 50], kn: [18, 74], ua: [26, -28], el: [70, 95], sa: 152, lean: 12, lift: 10, tail: 1 }),
+  P({ th: [-34, 36], kn: [62, 8], ua: [36, -34], el: [75, 50], sa: 146, lean: 14, lift: 0, tail: 1 }),
+  P({ th: [-14, 18], kn: [96, 38], ua: [20, -18], el: [70, 55], sa: 148, lean: 16, lift: 0, tail: 1 }),
+  P({ th: [22, -6], kn: [112, 26], ua: [-4, 4], el: [65, 60], sa: 154, lean: 14, lift: 0, tail: 1 }),
+  P({ th: [50, -36], kn: [74, 18], ua: [-28, 26], el: [60, 65], sa: 152, lean: 12, lift: 10, tail: 1 }),
 ];
 const IDLE_KEYS = [
   P({ th: [12, -10], kn: [10, 6], ua: [18, -8], el: [50, 30], sa: 148, lean: 3, tail: 0.25 }),
   P({ th: [12, -10], kn: [14, 9], ua: [20, -6], el: [54, 32], sa: 151, lean: 4, lift: 0, tail: 0.3 }),
 ];
-const POSE_START = P({ th: [30, -30], kn: [40, 30], ua: [-20, 30], el: [60, 70], sa: 30, lean: 24, lift: 0, tail: 0.8 });
+const POSE_START = P({ th: [30, -30], kn: [40, 30], ua: [-20, 30], el: [60, 70], sa: 150, lean: 24, lift: 0, tail: 0.8 });
 const POSE_STOP = P({ th: [34, -12], kn: [6, 34], ua: [30, 10], el: [40, 40], sa: 160, lean: -10, lift: 0, tail: 0.6 });
-const POSE_DASH = P({ th: [28, -60], kn: [70, 40], ua: [-70, 40], el: [20, 60], sa: 10, lean: 40, lift: 6, tail: 1 });
+const POSE_DASH = P({ th: [28, -60], kn: [70, 40], ua: [50, 40], el: [10, 60], sa: 175, lean: 40, lift: 6, tail: 1 });
 const POSE_HURT = P({ th: [-10, 20], kn: [20, 20], ua: [60, 70], el: [80, 80], sa: 230, lean: -18, head: -12, tail: 0.6 });
 // Combo: each hit = [anticipation, strike, impact (held), recover]. Blade angles are chosen so that
 // interpolating between keys moves the blade along the slash that the trail then draws.
@@ -1615,15 +1615,15 @@ const HIT_KEYS = [
    P({ th: [58, -48], kn: [56, 2], ua: [90, -32], el: [0, 30], sa: 181, lean: 30, lift: 0, dx: 48, tail: 1 }),
    P({ th: [30, -24], kn: [30, 14], ua: [44, -10], el: [40, 40], sa: 165, lean: 10, lift: 0, dx: 48, tail: 0.5 })],
   // 4 spinning slash: wind the blade behind, whip through a full turn at waist height
-  [P({ th: [20, -24], kn: [36, 28], ua: [-70, 40], el: [30, 50], sa: 15, lean: -12, lift: 0, tail: 0.6 }),
+  [P({ th: [20, -24], kn: [36, 28], ua: [-70, 40], el: [30, 50], sa: 130, lean: -12, lift: 0, tail: 0.6 }),
    P({ th: [26, -26], kn: [40, 30], ua: [92, -30], el: [6, 40], sa: 190, lean: 14, lift: 0, dx: 18, tail: 1, flip: 1 }),
    P({ th: [28, -28], kn: [42, 30], ua: [96, -34], el: [6, 40], sa: 200, lean: 16, lift: 0, dx: 22, tail: 1 }),
    P({ th: [20, -18], kn: [28, 20], ua: [40, -10], el: [40, 40], sa: 160, lean: 6, lift: 0, dx: 22, tail: 0.5 })],
   // 5 leaping finisher: jump with the blade high behind the head, crash down into a low kneeling cut
-  [P({ th: [40, -20], kn: [90, 100], ua: [170, 150], el: [20, 30], sa: -80, lean: -10, lift: 70, dx: 10, head: -10, tail: 1 }),
-   P({ th: [30, -10], kn: [100, 110], ua: [185, 170], el: [30, 30], sa: -50, lean: -18, lift: 96, dx: 26, head: -14, tail: 1 }),
-   P({ th: [70, -60], kn: [110, 20], ua: [60, 50], el: [6, 20], sa: -255, lean: 34, lift: 0, dx: 56, tail: 1 }),
-   P({ th: [44, -40], kn: [60, 30], ua: [40, 20], el: [30, 30], sa: -230, lean: 12, lift: 0, dx: 60, tail: 0.5 })],
+  [P({ th: [40, -20], kn: [90, 100], ua: [170, 150], el: [20, 30], sa: 250, lean: -10, lift: 70, dx: 10, head: -10, tail: 1 }),
+   P({ th: [30, -10], kn: [100, 110], ua: [185, 170], el: [30, 30], sa: 235, lean: -18, lift: 96, dx: 26, head: -14, tail: 1 }),
+   P({ th: [70, -60], kn: [110, 20], ua: [60, 50], el: [6, 20], sa: 105, lean: 34, lift: 0, dx: 56, tail: 1 }),
+   P({ th: [44, -40], kn: [60, 30], ua: [40, 20], el: [30, 30], sa: 130, lean: 12, lift: 0, dx: 60, tail: 0.5 })],
 ];
 function lerp(a, b, t) {
   return a + (b - a) * t;
