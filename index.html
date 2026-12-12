@@ -191,12 +191,12 @@ body.playing .hudbtn{display:block}
 @media(orientation:portrait){#menu p{display:block!important;font-size:12px;line-height:1.4;margin:2px 6px 8px;color:#f5dfb4}}
 </style></head>
 <body><div id="shell"><canvas id="g" width="1280" height="720" role="img" aria-label="Playable forest action game with Ren"></canvas>
-<div id="menu"><div class="panel"><div class="tag">Ren's journey · v3.9</div><div class="ornament">✦ ⚔ ✦</div><h1>OATH OF THE SEVEN LANTERNS</h1><h2>Seven lanterns. One promise.</h2><p>The seventh bell tolled and Hana vanished. Only Ren remembers her.</p><div class="menu-actions"><button class="action" id="start">NEW GAME</button><button class="secondary" id="continue">CONTINUE</button><button class="secondary" id="chapterButton">CHAPTERS</button><button class="secondary" id="settings">SETTINGS</button><button class="secondary" id="credits">CREDITS</button></div><div class="menu-sub" id="menuNote" style="display:none"></div><div class="helper">📱 Drag left side to move · tap ⚔ in rhythm · 🖥 WASD + J</div></div></div>
+<div id="menu"><div class="panel"><div class="tag">Ren's journey · v4.0</div><div class="ornament">✦ ⚔ ✦</div><h1>OATH OF THE SEVEN LANTERNS</h1><h2>Seven lanterns. One promise.</h2><p>The seventh bell tolled and Hana vanished. Only Ren remembers her.</p><div class="menu-actions"><button class="action" id="start">NEW GAME</button><button class="secondary" id="continue">CONTINUE</button><button class="secondary" id="chapterButton">CHAPTERS</button><button class="secondary" id="settings">SETTINGS</button><button class="secondary" id="credits">CREDITS</button></div><div class="menu-sub" id="menuNote" style="display:none"></div><div class="helper">📱 Drag left side to move · tap ⚔ in rhythm · 🖥 WASD + J</div></div></div>
 <div id="end" class="hide"><div class="panel"><div class="tag" id="endTag">QUEST COMPLETE</div><div class="ornament">✦ ⚔ ✦</div><h1 id="endTitle">THE FOREST IS SAFE</h1><p id="endBody"></p><button class="action" id="again">REPLAY SHADOW HUNT →</button><div class="ending-choices"><button id="returnVillage" class="secondary">Return to Larkfall</button><button id="endChapterMap" class="secondary">Chapter Map</button></div></div></div>
 <div id="quickTabs" class="quick-tabs hide"><button id="forgeShortcut" class="hide">Forge</button><button data-panel="inventory">☰ CHARACTER</button><button data-panel="skills">Skills</button><button data-panel="upgrade">Upgrade</button></div>
 <div id="panelOverlay" class="overlay-ui hide"><div class="panel-frame"><div class="panel-side"><div class="tag" style="letter-spacing:3px">Seven Lanterns</div><button class="navbtn active" data-panel="inventory">Inventory</button><button class="navbtn" data-panel="skills">Skills</button><button class="navbtn" data-panel="upgrade">Upgrade</button><div class="tips">The game is paused.</div></div><div class="panel-body"><button class="panel-close" id="closePanel">×</button>
 <section class="sheet active" id="sheet-inventory"><div class="panel-head"><div><h3>Inventory</h3><p>Ren's current gear, stats, and equipped weapon.</p></div><div class="badge-row"><span class="pill">Lv. <span id="uiLevel">5</span> Ren</span><span class="pill">Coins <span id="uiCoins">482</span></span><span class="pill">Gems <span id="uiGems">12</span></span></div></div><div class="inv-grid"><div class="card char-preview"><canvas id="renPreview" width="180" height="220"></canvas><div style="font:700 22px Georgia,serif;color:#fff1cf">Ren</div><div class="subtle">Lantern-maker's helper turned reluctant swordsman. Travels with Hana's red thread and the Moonlight Blade.</div></div><div class="card"><div style="font:700 22px Georgia,serif;color:#fff1cf;margin-bottom:8px">Equipment</div><div class="equip-grid"><div class="slot"><b>Weapon</b><span id="invWeaponName">Moonlight Blade</span><small id="invWeaponLvl">Lv. 1 / 10</small></div><div class="slot"><b>Charm</b><span>Lantern Thread</span><small>Memory Ward</small></div><div class="slot"><b>Armor</b><span>Traveler Coat</span><small>Light Defense</small></div><div class="slot"><b>Boots</b><span>Whisper Boots</span><small>Swift Step</small></div></div><div style="font:700 18px Georgia,serif;color:#fff1cf;margin:14px 0 8px">Weapon Inventory</div><div class="weapon-strip"><div class="weapon-card active"><b style="display:block;color:#fff6de;font:700 15px Georgia,serif">Moonlight Blade</b><div class="subtle">Earned from Iori. Starts heavy and slow.</div></div><div class="weapon-card"><b style="display:block;color:#fff6de;font:700 15px Georgia,serif">Crimson Edge</b><div class="subtle">Locked · stronger finisher scaling.</div></div><div class="weapon-card"><b style="display:block;color:#fff6de;font:700 15px Georgia,serif">Lantern Fang</b><div class="subtle">Locked · mana-efficient skills.</div></div></div></div><div class="card"><div style="font:700 22px Georgia,serif;color:#fff1cf;margin-bottom:8px">Stats</div><div class="statline"><span>Attack</span><span id="statAttack">45</span></div><div class="statline"><span>Crit Rate</span><span id="statCrit">5%</span></div><div class="statline"><span>HP</span><span id="statHP">420</span></div><div class="statline"><span>MP</span><span id="statMP">120</span></div><div class="statline"><span>Potions</span><span id="statPotions">3</span></div><div class="statline"><span>Best Combo</span><span id="statBestCombo">0</span></div><div class="statline" style="border-bottom:none"><span>Quest</span><span>Shadow Pack</span></div></div></div></section>
-<section class="sheet" id="sheet-skills"><div class="panel-head"><div><h3>Skills</h3><p>Crimson blade arts and movement techniques.</p></div><div class="badge-row"><span class="pill">Combo Finishers Active</span></div></div><div class="skill-list"><div class="skill-card"><div class="skill-icon">✦</div><div class="skill-meta"><b>Lunar Crescent · Chapter III</b>Wide forward slash with a rounded crimson arc. Hits enemies in front of Ren and starts combo chains.</div><div class="cost">Mana 20<br>CD 4.5s</div></div><div class="skill-card"><div class="skill-icon">✹</div><div class="skill-meta"><b>Sevenfold Moonfall · Chapter V</b>Circular super burst of layered slashes. Damages all nearby foes and creates a central impact bloom.</div><div class="cost">Mana 35<br>CD 9s</div></div><div class="skill-card"><div class="skill-icon">➶</div><div class="skill-meta"><b>Echo Step · Chapter II</b>Invulnerable dash with ghost trail. Lets Ren cut through enemies and reposition for finishers.</div><div class="cost">Mana 15<br>CD 5s</div></div><div class="skill-card"><div class="skill-icon">⚔</div><div class="skill-meta"><b>Sword Chain · Larkfall</b>Tap in rhythm: a cut, a rising cut, then a heavy slam that knocks foes back and breaks shields.</div><div class="cost">Free<br>Combo</div></div></div></section>
+<section class="sheet" id="sheet-skills"><div class="panel-head"><div><h3>Skills</h3><p>Crimson blade arts and movement techniques.</p></div><div class="badge-row"><span class="pill">Combo Finishers Active</span></div></div><div class="skill-list"><div class="skill-card"><div class="skill-icon">✦</div><div class="skill-meta"><b>Lunar Crescent · Chapter III</b>Wide forward slash with a rounded crimson arc. Hits enemies in front of Ren and starts combo chains.</div><div class="cost">Mana 20<br>CD 4.5s</div></div><div class="skill-card"><div class="skill-icon">✹</div><div class="skill-meta"><b>Sevenfold Moonfall · Chapter V</b>Circular super burst of layered slashes. Damages all nearby foes and creates a central impact bloom.</div><div class="cost">Mana 35<br>CD 9s</div></div><div class="skill-card"><div class="skill-icon">➶</div><div class="skill-meta"><b>Echo Step · Chapter II</b>Invulnerable dash with ghost trail. Lets Ren cut through enemies and reposition for finishers.</div><div class="cost">Mana 15<br>CD 5s</div></div><div class="skill-card"><div class="skill-icon">🔥</div><div class="skill-meta"><b>Lantern Flame · Chapter III</b>A wave of lantern fire rolls forward along the road and burns every shadow it passes.</div><div class="cost">Mana 18<br>CD 6s</div></div><div class="skill-card"><div class="skill-icon">🛡</div><div class="skill-meta"><b>Warding Stance · Chapter IV</b>Raise a guard for a moment. A hit taken inside it is turned aside, and Ren answers with a burst that staggers nearby foes.</div><div class="cost">Mana 6<br>CD 7s</div></div><div class="skill-card"><div class="skill-icon">🏮</div><div class="skill-meta"><b>Lantern Spirit · Chapter VI</b>A lantern spirit circles Ren for a few seconds, burning shadows it touches and swallowing shots.</div><div class="cost">Mana 28<br>CD 13s</div></div><div class="skill-card"><div class="skill-icon">⚔</div><div class="skill-meta"><b>Sword Chain · Larkfall</b>Tap in rhythm: a cut, a rising cut, then a heavy slam that knocks foes back and breaks shields.</div><div class="cost">Free<br>Combo</div></div></div></section>
 <section class="sheet" id="sheet-upgrade"><div class="panel-head"><div><h3>Upgrade</h3><p>Forge the Moonlight Blade and improve Ren's combat strength.</p></div><div class="badge-row"><span class="pill" id="upCoinsPill">Coins 482</span></div></div><div class="upgrade-wrap"><div class="upgrade-box"><div style="font:700 26px Georgia,serif;color:#fff1cf;margin-bottom:8px" id="upWeaponName">Moonlight Blade</div><div class="subtle">A powerful strike with a wide arc. Upgrade levels improve attack damage and critical rate.</div><div class="upgrade-row"><span>Weapon Level</span><span id="upLevel">1 / 10</span></div><div class="upgrade-row"><span>ATK</span><span><span id="upAtkNow">45</span> → <span style="color:#94ff92" id="upAtkNext">62</span></span></div><div class="upgrade-row"><span>Crit Rate</span><span><span id="upCritNow">5%</span> → <span style="color:#94ff92" id="upCritNext">8%</span></span></div><div class="upgrade-row"><span>Skill Focus</span><span>Round Slash / Moonfall</span></div><button class="big-upgrade" id="upgradeBtn">Upgrade · 1200 Coins</button><div class="tips">Each level adds damage and critical chance.</div></div><div class="upgrade-box"><div style="font:700 22px Georgia,serif;color:#fff1cf;margin-bottom:10px">Upgrade Notes</div><div class="subtle" id="upgradeNotes">Upgrades power up the sword chain, Lunar Crescent and Moonfall. Visit Master Jun's forge in Larkfall.</div><div style="font:700 20px Georgia,serif;color:#fff1cf;margin:18px 0 8px">Unlocked Paths</div><div class="badge-row"><span class="pill">Round Slash FX</span><span class="pill">Combo Finisher</span><span class="pill">Moonfall Burst</span></div></div></div></section>
 </div></div></div>
 
@@ -1600,10 +1600,10 @@ const POSE_HURT = P({ th: [-10, 20], kn: [20, 20], ua: [60, 70], el: [80, 80], s
 // interpolating between keys moves the blade along the slash that the trail then draws.
 const HIT_KEYS = [
   // 1 diagonal down-cut (kesa): raised back, sweep through forward to low front
-  [P({ th: [14, -16], kn: [26, 20], ua: [-30, 30], el: [130, 60], sa: -115, lean: -8, dx: -4, head: -4, tail: 0.5 }),
-   P({ th: [36, -30], kn: [34, 16], ua: [70, -20], el: [12, 40], sa: -200, lean: 16, dx: 16, tail: 0.9 }),
-   P({ th: [38, -32], kn: [38, 16], ua: [62, -24], el: [16, 40], sa: -222, lean: 18, dx: 20, tail: 0.9 }),
-   P({ th: [24, -18], kn: [22, 14], ua: [34, -10], el: [40, 40], sa: -215, lean: 8, dx: 20, tail: 0.5 })],
+  [P({ th: [14, -16], kn: [26, 20], ua: [-30, 30], el: [130, 60], sa: 245, lean: -8, dx: -4, head: -4, tail: 0.5 }),
+   P({ th: [36, -30], kn: [34, 16], ua: [70, -20], el: [12, 40], sa: 160, lean: 16, dx: 16, tail: 0.9 }),
+   P({ th: [38, -32], kn: [38, 16], ua: [62, -24], el: [16, 40], sa: 138, lean: 18, dx: 20, tail: 0.9 }),
+   P({ th: [24, -18], kn: [22, 14], ua: [34, -10], el: [40, 40], sa: 145, lean: 8, dx: 20, tail: 0.5 })],
   // 2 rising launcher: crouch low with the blade down-front, spring up and sweep it overhead
   [P({ th: [30, -26], kn: [70, 60], ua: [40, -10], el: [20, 40], sa: 118, lean: 22, lift: 0, dx: 2, tail: 0.6 }),
    P({ th: [10, -8], kn: [6, 20], ua: [150, 40], el: [10, 40], sa: 248, lean: -6, lift: 16, dx: 12, head: -10, tail: 1 }),
@@ -1633,7 +1633,10 @@ function mixPose(A, B, t) {
   for (const k in A) o[k] = Array.isArray(A[k]) ? [lerp(A[k][0], B[k][0], t), lerp(A[k][1], B[k][1], t)] : lerp(A[k], B[k], t);
   return o;
 }
-const ease = (t) => t * t * (3 - 2 * t);
+const ease = (t) => { t = clamp01(t); return t * t * t * (t * (t * 6 - 15) + 10); };
+const clamp01 = (t) => (t < 0 ? 0 : t > 1 ? 1 : t);
+// follow-through: goes a little past the target and settles back
+const easeBack = (t, k = 1.1) => { t = clamp01(t) - 1; return 1 + (k + 1) * t * t * t + k * t * t; };
 const easeOut = (t) => 1 - (1 - t) * (1 - t) * (1 - t);
 function cyclePose(keys, ph) {
   const n = keys.length,
@@ -1679,19 +1682,30 @@ function drawPart(img, name, x, y, a) {
   rc().drawImage(img, pt.r[0], pt.r[1], pt.r[2], pt.r[3], -pt.p[0], -pt.p[1], pt.r[2], pt.r[3]);
   rc().restore();
 }
+// secondary motion: the scarf lags behind the body (set once per frame from Ren's vertical motion)
+let scarfSway = 0,
+  scarfPrevLift = 0,
+  scarfVel = 0;
+function updateScarfSway(lift, dt) {
+  const v = (lift - scarfPrevLift) / Math.max(dt, 1e-4);
+  scarfPrevLift = lift;
+  scarfVel += (v - scarfVel) * Math.min(1, dt * 9);
+  scarfSway += (-scarfVel * 0.012 - scarfSway) * Math.min(1, dt * 7);
+  scarfSway = clamp(scarfSway, -1, 1);
+}
 function drawScarfTail(img, x, y, p) {
   // ribbon in 10 slices, waving; streams straight back when running, hangs when still
   const pt = RIG_PARTS.tail,
     n = 10,
     sw = pt.r[2] / n;
-  const base = lerp(1.25, 0.12, p.tail) - p.lean * D2R * 0.6;
+  const base = lerp(1.25, 0.12, p.tail) - p.lean * D2R * 0.6 + scarfSway * 0.05;
   rc().save();
   rc().translate(x, y);
   rc().rotate(base);
   rc().scale(0.78, 0.85);
   for (let i = 0; i < n; i++) {
     const k = i / n;
-    const wave = Math.sin(time * (6 + 6 * p.tail) - i * 0.8) * (4 + 14 * k) * (0.4 + p.tail);
+    const wave = Math.sin(time * (6 + 6 * p.tail) - i * 0.8) * (4 + 14 * k) * (0.4 + p.tail) + scarfSway * k * k * 9;
     rc().drawImage(img, pt.r[0] + i * sw, pt.r[1], sw + 1, pt.r[3], i * sw - pt.p[0], -pt.p[1] + wave, sw + 1, pt.r[3]);
   }
   rc().restore();
@@ -2460,6 +2474,7 @@ function killEnemy(a) {
 }
 function hurtHero(dmg, srcX, kb = 1) {
   if (hero.iframes > 0 || hero.dash > 0 || state !== "play") return false;
+  if (typeof parryTry === "function" && parryTry(srcX)) return false;
   dmg = Math.round(dmg * chapterDamageScale());
   hero.hp = Math.max(0, hero.hp - dmg);
   hero.iframes = 0.75;
@@ -3737,6 +3752,12 @@ function resolveSwing(d) {
     tip("finisher");
   } else if (hits) addShake(d.shake);
   if (hits) hitStop = Math.max(hitStop, d.stop + Math.min(0.03, hits * 0.008));
+  // heavy hits (spin slash, finisher): a little extra hit-stop, shake and a spray of sparks
+  if (hits && (d.finisher || d.name === "spin")) {
+    hitStop = Math.max(hitStop, d.finisher ? 0.13 : 0.075);
+    addShake(d.finisher ? 3 : 1.5);
+    for (let j = 0; j < (d.finisher ? 14 : 7); j++) newParticle(hero.x + hero.face * rr(50, 150), hero.y - rr(30, 110), j % 2 ? "#fff1c0" : "#ffb060", rr(-300, 300), rr(-320, -40), rr(0.18, 0.4), rr(2, 4), 9);
+  }
 }
 // ---------- drawing Ren ----------
 // Gait bookkeeping: distance-driven run cycle (no foot skating), start / stop / turn transitions.
@@ -3759,24 +3780,31 @@ function trackRenGait(dt, wasWalk, px0, py0) {
 }
 // ---------- Ren's puppet poses ----------
 // Each hit's 4 keys: anticipation (reached early, held), strike (1-2 frames, eased out), impact (held), recover.
+// recovery with follow-through: the swing carries slightly past the recover key, then settles
+function followPose(A, B, t) {
+  const o = mixPose(A, B, easeBack(t, 0.9));
+  return o;
+}
 function hitPose(d, el2, from) {
   const K = HIT_KEYS[CHAIN.indexOf(d)];
   const h = d.hitAt;
   if (d.finisher) {
-    if (el2 < h * 0.45) return mixPose(from, K[0], easeOut(el2 / (h * 0.45)));
+    if (el2 < h * 0.45) return mixPose(from, K[0], ease(el2 / (h * 0.45)));
     if (el2 < h * 0.9) return mixPose(K[0], K[1], ease((el2 - h * 0.45) / (h * 0.45)));
     if (el2 < h) return mixPose(K[1], K[2], easeOut((el2 - h * 0.9) / (h * 0.1)));
     if (el2 < h + 0.1) return K[2];
-    return mixPose(K[2], K[3], ease(clamp((el2 - h - 0.1) / Math.max(0.05, d.dur - h - 0.1), 0, 1)));
+    return followPose(K[2], K[3], clamp((el2 - h - 0.1) / Math.max(0.05, d.dur - h - 0.1), 0, 1));
   }
   const a0 = h * 0.35,
     a1 = h * 0.72;
-  if (el2 < a0) return mixPose(from, K[0], easeOut(el2 / a0));
+  if (el2 < a0) return mixPose(from, K[0], ease(el2 / a0));
   if (el2 < a1) return K[0];
+  // anticipation: the wind-up pulls back a touch further just before the strike
+  if (el2 < a1 + (h - a1) * 0.25) return mixPose(K[0], from, 0.07 * Math.sin(((el2 - a1) / ((h - a1) * 0.25)) * Math.PI));
   if (el2 < h) return mixPose(K[0], K[1], easeOut((el2 - a1) / (h - a1)));
-  if (el2 < h + 0.03) return mixPose(K[1], K[2], (el2 - h) / 0.03);
+  if (el2 < h + 0.03) return mixPose(K[1], K[2], ease((el2 - h) / 0.03));
   if (el2 < h + 0.09) return K[2];
-  return mixPose(K[2], K[3], ease(clamp((el2 - h - 0.09) / Math.max(0.05, d.dur - h - 0.09), 0, 1)));
+  return followPose(K[2], K[3], clamp((el2 - h - 0.09) / Math.max(0.05, d.dur - h - 0.09), 0, 1));
 }
 // returns { pose, mode, key, sx, sy, smear }
 function renRigState() {
@@ -3787,7 +3815,7 @@ function renRigState() {
   if (hero.skillPose > 0) {
     const k = 1 - hero.skillPose / 0.4;
     const K = HIT_KEYS[3];
-    const p = k < 0.3 ? mixPose(from, K[0], k / 0.3) : k < 0.5 ? mixPose(K[0], K[1], (k - 0.3) / 0.2) : mixPose(K[2], K[3], (k - 0.5) / 0.5);
+    const p = k < 0.3 ? mixPose(from, K[0], ease(k / 0.3)) : k < 0.5 ? mixPose(K[0], K[1], easeOut((k - 0.3) / 0.2)) : mixPose(K[2], K[3], ease((k - 0.5) / 0.5));
     return Object.assign(st, { pose: p, mode: "skill" });
   }
   if (hero.spin > 0) {
@@ -3814,13 +3842,18 @@ function renRigState() {
     const run = cyclePose(RUN_KEYS, ph);
     const key = Math.floor((((ph % 1) + 1) % 1) * 8);
     const t = hero.walkT || 0;
-    const p = t < 0.12 ? mixPose(mixPose(from, POSE_START, Math.min(1, t / 0.06)), run, clamp((t - 0.06) / 0.06, 0, 1)) : run;
+    const p = t < 0.12 ? mixPose(mixPose(from, POSE_START, ease(Math.min(1, t / 0.06))), run, ease(clamp((t - 0.06) / 0.06, 0, 1))) : run;
+    // subtle run bob: two rises per stride cycle, plus a light scarf/cloth sway driven by the stride
+    const bob = (0.5 - 0.5 * Math.cos(ph * Math.PI * 4)) * 3.2 * Math.min(1, t / 0.15);
+    p.lift += bob;
+    p.tail = clamp(p.tail + 0.08 * Math.sin(ph * Math.PI * 4 + 1.2), 0, 1);
+    p.head += 1.6 * Math.sin(ph * Math.PI * 4 - 0.8);
     if (hero.turnT > 0) st.sx = 0.86 + 0.14 * Math.cos((hero.turnT / 0.1) * Math.PI * 0.5);
     return Object.assign(st, { pose: p, mode: t < 0.12 ? "start" : "run", key });
   }
   if (hero.stopT > 0) {
     const k = hero.stopT / 0.14;
-    return Object.assign(st, { pose: mixPose(IDLE_KEYS[0], mixPose(from, POSE_STOP, 0.8), k), mode: "stop" });
+    return Object.assign(st, { pose: mixPose(IDLE_KEYS[0], mixPose(from, POSE_STOP, 0.8), ease(k)), mode: "stop" });
   }
   const p = cyclePose(IDLE_KEYS, time * 0.45);
   if (hero.turnT > 0) st.sx = 0.86 + 0.14 * Math.cos((hero.turnT / 0.1) * Math.PI * 0.5);
@@ -3848,14 +3881,14 @@ function pushBladeTrail(pose) {
 }
 function updateBladeTrail(dt) {
   for (const s of bladeTrail) s.age += dt;
-  while (bladeTrail.length && bladeTrail[0].age > 0.2) bladeTrail.shift();
+  while (bladeTrail.length && bladeTrail[0].age > 0.28) bladeTrail.shift();
 }
 function drawBladeTrail() {
   const n = bladeTrail.length;
   if (n < 2) return;
   const hue = bladeTrail[n - 1].hue,
     fin = bladeTrail[n - 1].fin;
-  const life = 1 - bladeTrail[n - 1].age / 0.2;
+  const life = 1 - bladeTrail[n - 1].age / 0.28;
   // densify: between samples, swing the blade around the hilt so the ribbon is a true arc, not a quad
   const pts = [];
   for (let i = 0; i < n - 1; i++) {
@@ -3897,7 +3930,8 @@ function drawBladeTrail() {
       ctx.fill();
     }
   };
-  band(0.5, fin ? 1.12 : 1.08, hue[2], 0.38); // wide coloured glow
+  band(0.36, fin ? 1.16 : 1.1, hue[2], 0.34); // wide coloured glow
+  band(0.5, fin ? 1.12 : 1.08, hue[2], 0.3); // wide coloured glow
   band(0.72, 1.02, hue[1], 0.5); // bright body near the edge
   // crisp core along the tip path
   ctx.strokeStyle = hue[0];
@@ -3966,6 +4000,32 @@ function drawRen() {
   const S = renScale();
   const big = stage === "village";
   const lift = Math.max(0, st.pose.lift) * S;
+  updateScarfSway(st.pose.lift || 0, 1 / 60);
+  // landing dust: when Ren comes back down from a jump (finisher leap, rising cut)
+  const air = (st.pose.lift || 0) > 14;
+  if (hero.wasAir && !air) {
+    for (let j = 0; j < 16; j++) newParticle(x + rr(-34, 34), y - rr(0, 6), j % 3 ? "#d8c7a4" : "#f1e6cc", rr(-150, 150), rr(-90, -20), rr(0.3, 0.6), rr(3, 7), 0);
+    flash(x, y - 4, "ring", 0, 60, { color: "#e8d8b8" });
+  }
+  hero.wasAir = air;
+  // dash afterimage: recent poses fade out behind Ren for a moment after the dash
+  hero.after = hero.after || [];
+  if (hero.dash > 0) {
+    hero.afterT = (hero.afterT || 0) + 1 / 60;
+    if (hero.afterT >= 0.035) {
+      hero.afterT = 0;
+      hero.after.push({ pose: st.pose, x, y, face: hero.face, age: 0, sx: st.sx, sy: st.sy });
+      if (hero.after.length > 6) hero.after.shift();
+    }
+  }
+  for (const g of hero.after) g.age += 1 / 60;
+  hero.after = hero.after.filter((g) => g.age < 0.3);
+  for (const g of hero.after) {
+    ctx.save();
+    ctx.globalAlpha = 0.34 * (1 - g.age / 0.3);
+    drawRig(g.pose, g.x, g.y, g.face, S, { ghost: true, sx: g.sx, sy: g.sy, noSword: !swordUnlocked });
+    ctx.restore();
+  }
   const sh = 1 - Math.min(0.45, lift / 120);
   shadow(x, y, 45 * sh, 13 * sh, 0.57);
   if (hero.iframes > 0 && hero.dash <= 0 && Math.sin(time * 27) > 0.6) ctx.globalAlpha = 0.6;
@@ -3982,7 +4042,7 @@ function drawRen() {
   if (swordUnlocked && hero.atk > 0 && hero.atkDef && hero.skillPose <= 0) {
     const d = hero.atkDef,
       el2 = d.dur - hero.atk;
-    if (el2 > d.hitAt * (d.finisher ? 0.85 : 0.6) && el2 < d.hitAt + 0.1) pushBladeTrail(st.pose);
+    if (el2 > d.hitAt * (d.finisher ? 0.85 : 0.6) && el2 < d.hitAt + 0.16) pushBladeTrail(st.pose);
     if (d.thrust) {
       const w0 = d.hitAt - 0.045,
         w1 = d.hitAt + 0.13;
@@ -4144,6 +4204,307 @@ function drawEffect(e) {
     ctx.stroke();
   }
   ctx.restore();
+}
+
+</script><script>
+// skills4.js — v4.0: three new lantern/moon skills for Ren.
+//  Lantern Flame  (skill4): a ranged wave of lantern fire that rolls forward along the trail.
+//  Warding Stance (skill5): a short parry stance; a hit taken inside it is turned aside and answered with a counter burst.
+//  Lantern Spirit (skill6): a lantern spirit circles Ren and burns shadows it passes, drawing ranged shots to itself.
+const SKILL4 = {
+  flame: { cd: 6, mp: 18, speed: 560, life: 1.15, dmg: 46, r: 64 },
+  parry: { cd: 7, mp: 6, window: 0.6, dmg: 70, radius: 240 },
+  spirit: { cd: 13, mp: 28, life: 6.5, dmg: 16, tick: 0.45, orbit: 96 },
+};
+let flameWaves = [];
+let spirit = null;
+const NEW_SKILL_AT = { 3: "flame", 4: "parry", 6: "spirit" };
+const NEW_SKILL_TEXT = { flame: "🔥 Lantern Flame", parry: "🛡️ Warding Stance", spirit: "🏮 Lantern Spirit" };
+const skillUnlockFor = (done) => ({ flame: done >= 3, parry: done >= 4, spirit: done >= 6 });
+function syncSkillUnlocks() {
+  const s = skillUnlockFor(chapterDone || 0);
+  unlocked.flame = unlocked.flame || s.flame;
+  unlocked.parry = unlocked.parry || s.parry;
+  unlocked.spirit = unlocked.spirit || s.spirit;
+}
+function resetSkillFx() {
+  flameWaves = [];
+  spirit = null;
+  hero.parryT = 0;
+  hero.parryFlash = 0;
+}
+function skillReady(key) {
+  return stage === "field" && state === "play" && !uiOpen && hero.dash <= 0 && hero.hurt <= 0.15;
+}
+function skillFlame() {
+  if (!unlocked.flame || !skillReady() || hero.skill4 > 0 || hero.mp < SKILL4.flame.mp) return;
+  hero.mp -= SKILL4.flame.mp;
+  hero.skill4 = SKILL4.flame.cd;
+  const t = findTarget(520);
+  if (t && Math.sign(t.x - hero.x) !== 0 && Math.abs(t.x - hero.x) > 30) hero.face = Math.sign(t.x - hero.x);
+  hero.rigFrom = hero.lastPose || null;
+  hero.skillPose = 0.4;
+  hero.atk = 0;
+  hero.buffer = false;
+  flameWaves.push({ x: hero.x + hero.face * 50, y: hero.y, dir: hero.face, life: SKILL4.flame.life, age: 0, hit: new Set(), ph: 0 });
+  flash(hero.x + hero.face * 70, hero.y - 70, "puff", 0, 50, { color: "#ffb454" });
+  sfx.crescent();
+  tip("flame");
+}
+function skillParry() {
+  if (!unlocked.parry || !skillReady() || hero.skill5 > 0) return;
+  if (hero.mp < SKILL4.parry.mp) return;
+  hero.mp -= SKILL4.parry.mp;
+  hero.skill5 = SKILL4.parry.cd;
+  hero.parryT = SKILL4.parry.window;
+  hero.atk = 0;
+  hero.buffer = false;
+  flash(hero.x, hero.y - 70, "ring", 0, 70, { color: "#ffe1a0" });
+  sfx.clang();
+  tip("parry");
+}
+function skillSpirit() {
+  if (!unlocked.spirit || !skillReady() || hero.skill6 > 0 || hero.mp < SKILL4.spirit.mp) return;
+  hero.mp -= SKILL4.spirit.mp;
+  hero.skill6 = SKILL4.spirit.cd;
+  spirit = { t: SKILL4.spirit.life, ang: -Math.PI / 2, hits: new Map(), x: hero.x, y: hero.y - 90 };
+  hero.rigFrom = hero.lastPose || null;
+  hero.skillPose = 0.3;
+  for (let j = 0; j < 26; j++) newParticle(hero.x + rr(-40, 40), hero.y - rr(20, 140), j % 2 ? "#ffd27a" : "#fff3cf", rr(-60, 60), rr(-120, -20), rr(0.4, 0.9), rr(2, 4), 8);
+  sfx.lantern();
+  tip("spirit");
+}
+// Called from hurtHero before damage lands. Returns true when the stance turned the hit aside.
+function parryTry(srcX) {
+  if (!(hero.parryT > 0) || stage !== "field") return false;
+  hero.parryT = 0;
+  hero.parryFlash = 0.35;
+  hero.iframes = Math.max(hero.iframes, 0.45);
+  floating(hero.x, hero.y - 175, "PARRY", "#ffe6a0", 24);
+  flash(hero.x + hero.face * 30, hero.y - 80, "clang", 0, 80);
+  flash(hero.x, hero.y - 70, "ring", 0, 150, { color: "#ffe1a0" });
+  for (let j = 0; j < 22; j++) newParticle(hero.x + hero.face * 30, hero.y - 80, j % 3 ? "#fff4d0" : "#ffc45a", rr(-300, 300), rr(-260, 60), rr(0.2, 0.45), rr(2, 4), 9);
+  hitStop = Math.max(hitStop, 0.12);
+  addShake(5);
+  sfx.clang();
+  // counter burst: everything close is struck and staggered; bosses only flinch
+  let any = false;
+  for (const a of actors) {
+    if (a.state === "dead" || a.state === "spawn") continue;
+    const d = hyp(a.x - hero.x, (a.y - hero.y) * 1.3);
+    if (d < SKILL4.parry.radius) {
+      hitEnemy(a, scaleDmg(SKILL4.parry.dmg), (a.x - hero.x) / Math.max(d, 1), 0, { kb: 420, skill: true });
+      if (a.def.boss && a.state !== "dead") a.t = Math.max(a.t || 0, 0);
+      any = true;
+    }
+  }
+  // shots in flight nearby are snuffed out
+  for (let i = projectiles.length - 1; i >= 0; i--) if (hyp(projectiles[i].x - hero.x, projectiles[i].y - hero.y) < 200) projectiles.splice(i, 1);
+  if (any) hitStop = Math.max(hitStop, 0.1);
+  return true;
+}
+function updateSkills4(dt) {
+  if (stage !== "field") return;
+  hero.skill4 = Math.max(0, (hero.skill4 || 0) - dt);
+  hero.skill5 = Math.max(0, (hero.skill5 || 0) - dt);
+  hero.skill6 = Math.max(0, (hero.skill6 || 0) - dt);
+  hero.parryT = Math.max(0, (hero.parryT || 0) - dt);
+  hero.parryFlash = Math.max(0, (hero.parryFlash || 0) - dt);
+  // lantern flame waves
+  for (let i = flameWaves.length - 1; i >= 0; i--) {
+    const f = flameWaves[i];
+    f.age += dt;
+    f.life -= dt;
+    f.ph += dt * 14;
+    f.x += f.dir * SKILL4.flame.speed * dt;
+    const b = trailBounds(f.x);
+    f.y = clamp(f.y, b.center - b.half + 10, b.center + b.half - 10);
+    for (let j = 0; j < 3; j++) newParticle(f.x - f.dir * rr(0, 30), f.y - rr(20, 110), rand() < 0.5 ? "#ffb347" : "#ffe3a0", -f.dir * rr(20, 90), rr(-80, -10), rr(0.2, 0.45), rr(3, 7), 8);
+    for (const a of actors) {
+      if (a.state === "dead" || a.state === "spawn" || f.hit.has(a)) continue;
+      if (Math.abs(a.x - f.x) < SKILL4.flame.r + a.def.r * 0.6 && Math.abs(a.y - f.y) < 95) {
+        f.hit.add(a);
+        hitEnemy(a, scaleDmg(SKILL4.flame.dmg), f.dir, 0, { kb: 260, skill: true });
+        flash(a.x, a.y - 60, "impact", 0, 60, { color: "#ffb454" });
+      }
+    }
+    if (f.life <= 0 || f.x < MAP_XMIN() - 100 || f.x > MAP_XMAX() + 100) {
+      flash(f.x, f.y - 60, "puff", 0, 60, { color: "#ffb454" });
+      flameWaves.splice(i, 1);
+    }
+  }
+  // lantern spirit
+  if (spirit) {
+    spirit.t -= dt;
+    spirit.ang += dt * 3.4;
+    spirit.x = hero.x + Math.cos(spirit.ang) * SKILL4.spirit.orbit;
+    spirit.y = hero.y - 78 + Math.sin(spirit.ang) * SKILL4.spirit.orbit * 0.42;
+    if (rand() < 0.7) newParticle(spirit.x, spirit.y, rand() < 0.5 ? "#ffd27a" : "#fff3cf", rr(-20, 20), rr(-30, 10), rr(0.25, 0.5), rr(2, 4), 8);
+    for (const [a, t] of spirit.hits) {
+      if (t - dt <= 0) spirit.hits.delete(a);
+      else spirit.hits.set(a, t - dt);
+    }
+    const gy = spirit.y + 78; // ground position under the spirit
+    for (const a of actors) {
+      if (a.state === "dead" || a.state === "spawn" || spirit.hits.has(a)) continue;
+      if (hyp(a.x - spirit.x, (a.y - gy) * 1.2) < a.def.r + 46) {
+        spirit.hits.set(a, SKILL4.spirit.tick);
+        hitEnemy(a, scaleDmg(SKILL4.spirit.dmg), Math.sign(a.x - spirit.x) || 1, 0, { kb: 90, skill: true });
+      }
+    }
+    // ranged shots are drawn to the spirit and burn up
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+      const p = projectiles[i];
+      if (hyp(p.x - spirit.x, p.y - 55 - spirit.y) < 44) {
+        projectiles.splice(i, 1);
+        flash(p.x, p.y - 55, "puff", 0, 36, { color: "#ffd27a" });
+      }
+    }
+    if (spirit.t <= 0) {
+      for (let j = 0; j < 18; j++) newParticle(spirit.x, spirit.y, "#ffe3a0", rr(-80, 80), rr(-90, 20), rr(0.3, 0.6), rr(2, 4), 8);
+      spirit = null;
+    }
+  }
+}
+function drawSkills4() {
+  if (stage !== "field") return;
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  for (const f of flameWaves) {
+    const fade = clamp(f.life / 0.25, 0, 1);
+    ctx.save();
+    ctx.translate(f.x, f.y - 62);
+    ctx.scale(f.dir, 1);
+    // crescent wave of fire, bowed forward
+    for (let k = 3; k >= 0; k--) {
+      const w = 1 - k * 0.18;
+      ctx.globalAlpha = fade * (0.22 + 0.2 * (3 - k)) * (k ? 0.7 : 1);
+      const g = ctx.createLinearGradient(-40, 0, 30, 0);
+      g.addColorStop(0, "#ff6a1a00");
+      g.addColorStop(0.6, k ? "#ff8a2a" : "#ffd27a");
+      g.addColorStop(1, k ? "#ffcf70" : "#ffffff");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(-34 * w, -62 * w);
+      ctx.quadraticCurveTo(46 * w + Math.sin(f.ph) * 4, 0, -34 * w, 62 * w);
+      ctx.quadraticCurveTo(6 * w, 0, -34 * w, -62 * w);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+  if (spirit) {
+    const fade = clamp(spirit.t / 0.5, 0, 1) * clamp((SKILL4.spirit.life - spirit.t) / 0.25, 0, 1);
+    drawLanternSprite(ctx, spirit.x, spirit.y + 34, 64, 1, 0.5 + 0.5 * Math.sin(time * 6));
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.globalAlpha = 0.35 * fade;
+    const g = ctx.createRadialGradient(spirit.x, spirit.y, 2, spirit.x, spirit.y, 60);
+    g.addColorStop(0, "#fff3cf");
+    g.addColorStop(1, "#ff9a3000");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(spirit.x, spirit.y, 60, 0, 7);
+    ctx.fill();
+    ctx.restore();
+  }
+  // warding stance glow
+  if (hero.parryT > 0 || hero.parryFlash > 0) {
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    const k = hero.parryT > 0 ? 0.55 + 0.25 * Math.sin(time * 18) : hero.parryFlash / 0.35;
+    ctx.globalAlpha = 0.8 * k;
+    ctx.strokeStyle = "#ffe1a0";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.ellipse(hero.x, hero.y - 70, 62, 86, 0, 0, 7);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+// ---------- touch buttons: painted-style icons drawn in code (original) ----------
+function drawSkillIcon4(kind, cx, cy, r) {
+  const g = ctx;
+  g.save();
+  g.translate(cx, cy);
+  g.lineCap = "round";
+  if (kind === "flame") {
+    // lantern flame: teardrop flame with a small wave arc
+    const fl = g.createLinearGradient(0, r * 0.55, 0, -r * 0.6);
+    fl.addColorStop(0, "#ff6a1a");
+    fl.addColorStop(0.55, "#ffb23a");
+    fl.addColorStop(1, "#fff4c8");
+    g.fillStyle = fl;
+    g.beginPath();
+    g.moveTo(0, -r * 0.62);
+    g.bezierCurveTo(r * 0.5, -r * 0.1, r * 0.42, r * 0.5, 0, r * 0.52);
+    g.bezierCurveTo(-r * 0.42, r * 0.5, -r * 0.5, -r * 0.1, 0, -r * 0.62);
+    g.fill();
+    g.fillStyle = "#fff6dc";
+    g.beginPath();
+    g.moveTo(0, -r * 0.18);
+    g.bezierCurveTo(r * 0.2, r * 0.05, r * 0.16, r * 0.36, 0, r * 0.38);
+    g.bezierCurveTo(-r * 0.16, r * 0.36, -r * 0.2, r * 0.05, 0, -r * 0.18);
+    g.fill();
+    g.strokeStyle = "#ffd98a";
+    g.lineWidth = r * 0.08;
+    g.beginPath();
+    g.arc(-r * 0.1, 0, r * 0.78, -0.9, 0.9);
+    g.stroke();
+  } else if (kind === "parry") {
+    // ward: a round lantern-paper shield with a crescent moon
+    g.fillStyle = "#2b3f6b";
+    g.strokeStyle = "#f3cf86";
+    g.lineWidth = r * 0.1;
+    g.beginPath();
+    g.moveTo(0, -r * 0.66);
+    g.lineTo(r * 0.52, -r * 0.44);
+    g.lineTo(r * 0.46, r * 0.18);
+    g.quadraticCurveTo(r * 0.3, r * 0.56, 0, r * 0.7);
+    g.quadraticCurveTo(-r * 0.3, r * 0.56, -r * 0.46, r * 0.18);
+    g.lineTo(-r * 0.52, -r * 0.44);
+    g.closePath();
+    g.fill();
+    g.stroke();
+    g.fillStyle = "#ffe9b0";
+    g.beginPath();
+    g.arc(r * 0.04, -r * 0.02, r * 0.28, 0, 7);
+    g.fill();
+    g.fillStyle = "#2b3f6b";
+    g.beginPath();
+    g.arc(r * 0.16, -r * 0.1, r * 0.24, 0, 7);
+    g.fill();
+  } else if (kind === "spirit") {
+    // spirit: small paper lantern with a glow and orbit ring
+    g.strokeStyle = "#bfe6ffaa";
+    g.lineWidth = r * 0.06;
+    g.beginPath();
+    g.ellipse(0, r * 0.05, r * 0.78, r * 0.34, -0.35, 0, 7);
+    g.stroke();
+    const lg = g.createRadialGradient(0, 0, 1, 0, 0, r * 0.7);
+    lg.addColorStop(0, "#fff6d8");
+    lg.addColorStop(0.5, "#ffc25a");
+    lg.addColorStop(1, "#ff8a2a00");
+    g.fillStyle = lg;
+    g.beginPath();
+    g.arc(0, 0, r * 0.7, 0, 7);
+    g.fill();
+    g.fillStyle = "#f6b24a";
+    g.beginPath();
+    g.ellipse(0, 0, r * 0.3, r * 0.4, 0, 0, 7);
+    g.fill();
+    g.strokeStyle = "#7a3b1a";
+    g.lineWidth = r * 0.05;
+    for (const dx of [-0.15, 0, 0.15]) {
+      g.beginPath();
+      g.ellipse(dx * r, 0, r * 0.12, r * 0.4, 0, 0, 7);
+      g.stroke();
+    }
+    g.fillStyle = "#5a2a12";
+    g.fillRect(-r * 0.16, -r * 0.48, r * 0.32, r * 0.1);
+    g.fillRect(-r * 0.16, r * 0.38, r * 0.32, r * 0.1);
+  }
+  g.restore();
 }
 
 </script>
@@ -4326,7 +4687,7 @@ function newGame() {
   Object.assign(holdings, { iron: 0, herbs: 0, lanternCharms: 0 });
   villageStep = 5; // the old Larkfall quest chain is gone: 5 = "road open"
   swordUnlocked = false;
-  unlocked = { dash: false, crescent: false, super: false, guard: false, crimson: false };
+  unlocked = { dash: false, crescent: false, super: false, guard: false, crimson: false, flame: false, parry: false, spirit: false };
   lanternsLit = 1; // Lantern I is already lit; play begins on the road into Whisperwood
   chapterDone = 1;
   bestCombo = 0;
@@ -4346,9 +4707,10 @@ function resumeGame() {
   const midTraining = (data.villageStep ?? 0) < 5;
   villageStep = 5;
   swordUnlocked = data.swordUnlocked ?? false;
-  unlocked = Object.assign({ dash: false, crescent: false, super: false, guard: false, crimson: false }, data.unlocked || {});
+  unlocked = Object.assign({ dash: false, crescent: false, super: false, guard: false, crimson: false, flame: false, parry: false, spirit: false }, data.unlocked || {});
   lanternsLit = Math.max(1, data.lanternsLit ?? 0);
   chapterDone = Math.max(1, data.chapterDone ?? 0);
+  syncSkillUnlocks(); // after chapterDone is restored, so older saves pick up the v4.0 skills
   bestCombo = data.bestCombo ?? 0;
   kills = data.kills ?? 0;
   hero.level = data.level ?? 1;
@@ -4381,7 +4743,7 @@ function preparePlay() {
   input.moveTo = null;
   input.joystick = null;
   input.attackHold = false;
-  Object.assign(hero, { face: 1, attackCd: 0, atk: 0, atkDef: null, skill1: 0, skill2: 0, skill3: 0, iframes: 1, dash: 0, anim: 0, walk: 0, chain: 0, chainWindow: 0, finisherAttack: false, buffer: false, hurt: 0, kbx: 0, lungeLeft: 0, slowed: false, skillPose: 0 });
+  Object.assign(hero, { face: 1, attackCd: 0, atk: 0, atkDef: null, skill1: 0, skill2: 0, skill3: 0, skill4: 0, skill5: 0, skill6: 0, iframes: 1, dash: 0, anim: 0, walk: 0, chain: 0, chainWindow: 0, finisherAttack: false, buffer: false, hurt: 0, kbx: 0, lungeLeft: 0, slowed: false, skillPose: 0 });
   time = 0;
   combo = 0;
   comboTimer = 0;
@@ -4393,6 +4755,7 @@ function preparePlay() {
   projectiles = [];
   hazards = [];
   pickups = [];
+  resetSkillFx();
   shakes = 0;
   hitStop = 0;
   slowMo = 0;
@@ -4430,6 +4793,7 @@ function startChapter(ch, fromEnc = 0) {
   for (const id of ["villageQuest", "talkAction", "forgeShortcut"]) el(id).classList.add("hide");
   simpleCinematic(`Chapter ${["", "I", "II", "III", "IV", "V", "VI", "VII"][ch]} · ${MAP.title}`, MAP.sub);
   tip("move");
+  for (const k of ["flame", "parry", "spirit"]) if (unlocked[k]) tip(k);
   safeSave();
 }
 function startArena(enc) {
@@ -4528,6 +4892,7 @@ function grantReward(r) {
     unlocked.crimson = true;
     gear.weaponName = "Crimson Edge";
   }
+  syncSkillUnlocks();
 }
 const REWARD_TEXT = { dash: ["💨 Echo Step", "dash"], crescent: ["🌙 Lunar Crescent", "crescent"], super: ["✹ Moonfall", "moonfall"], guard: ["🛡️ Lantern Ward · +60 HP", null], crimson: ["⚔️ Crimson Edge · +25% damage", null] };
 function chapterComplete() {
@@ -4535,6 +4900,7 @@ function chapterComplete() {
   const first = chapterDone < ch;
   chapterDone = Math.max(chapterDone, ch);
   lanternsLit = Math.max(lanternsLit, ch);
+  const newSkill = first ? NEW_SKILL_AT[ch] : null;
   if (first) {
     grantReward(MAP.reward);
     coin += 200 + 60 * ch;
@@ -4547,9 +4913,10 @@ function chapterComplete() {
   state = "end";
   const rw = REWARD_TEXT[MAP.reward];
   if (first && rw && rw[1]) tip(rw[1]);
+  if (newSkill) tip(newSkill);
   showEndPanel({
     tag: `CHAPTER ${["", "I", "II", "III", "IV", "V", "VI"][ch]} COMPLETE`, title: `${"🏮".repeat(Math.min(7, lanternsLit))}`,
-    body: `${first && rw ? rw[0] + " unlocked · " : ""}Lanterns ${lanternsLit}/7`,
+    body: `${first && rw ? rw[0] + " unlocked · " : ""}${newSkill ? NEW_SKILL_TEXT[newSkill] + " unlocked · " : ""}Lanterns ${lanternsLit}/7`,
     primary: [`Next: ${CHAPTER_NAMES[ch]} ▶`, () => startChapter(ch + 1)], secondary: [["Larkfall · Forge", () => enterVillage(false)], ["Chapters", showChapters]],
   });
   sfx.complete();
@@ -4641,6 +5008,7 @@ function updateField(dt) {
   for (let i = actors.length - 1; i >= 0; i--) if (actors[i].state === "dead" && actors[i].t <= 0) actors.splice(i, 1);
   updateTelegraphs(dt);
   updateProjectiles(dt);
+  updateSkills4(dt);
   updateHazards(dt);
   updateProps(dt);
   // echoes
@@ -4884,6 +5252,7 @@ function drawWorld() {
   list.sort((a, b) => a.y - b.y);
   for (const o of list) o.draw();
   drawProjectiles();
+  drawSkills4();
   for (const e of effects) drawEffect(e);
   for (const p of particles) {
     ctx.save();
@@ -6179,6 +6548,16 @@ function layout() {
     skill3: { x: ax + ar * 0.15, y: by - ar - sk * 2 - 22 * U, r: sk },
     potion: { x: ax - ar - sk * 2 - 40 * U, y: by + 46 * U, r: pr },
   };
+  // v4.0 skills: a second arc of buttons further from the attack button
+  TOUCH.skill4 = { x: ax - ar - sk * 3.1 - 78 * U, y: by + 52 * U, r: sk };
+  TOUCH.skill5 = { x: ax - ar - sk * 3.4 - 84 * U, y: by - sk * 1.3 - 10 * U, r: sk };
+  TOUCH.skill6 = { x: ax - ar - sk * 2.2 - 60 * U, y: by - ar - sk * 2.4 - 36 * U, r: sk };
+  if (PORTRAIT) {
+    // portrait: a row of three above the existing cluster, on the right half, clear of the floating joystick zone
+    TOUCH.skill4 = { x: ax - 136 * U, y: by - 206 * U, r: sk };
+    TOUCH.skill5 = { x: ax - 56 * U, y: by - 222 * U, r: sk };
+    TOUCH.skill6 = { x: ax + 26 * U, y: by - 214 * U, r: sk };
+  }
   if (PORTRAIT) {
     TOUCH.skill3 = { x: ax + 6 * U, y: by - ar - sk - 16 * U, r: sk };
     TOUCH.skill2 = { x: ax - ar - sk - 18 * U, y: by - ar - 6 * U, r: sk };
@@ -6204,6 +6583,9 @@ const TIPS = {
   potion: ["🧪", "Potion", "Tap the red flask to heal. Buy more at the forge in Larkfall."],
   boss: ["👁️", "Guardian", "Watch the red warning shapes on the ground, then punish."],
   dash: ["💨", "Echo Step", "Tap the running-figure button to dash. You can't be hit mid-dash. Keyboard: Shift."],
+  flame: ["🔥", "Lantern Flame", "Tap the flame button to send a wave of fire down the road. Keyboard: R."],
+  parry: ["🛡️", "Warding Stance", "Tap the shield just before a hit lands to parry and strike back. Keyboard: C."],
+  spirit: ["🏮", "Lantern Spirit", "Tap the lantern button to call a spirit that circles Ren and burns shadows. Keyboard: V."],
   crescent: ["🌙", "Lunar Crescent", "Big forward slash that hits a crowd. Keyboard: Q."],
   moonfall: ["✹", "Moonfall", "Spin of blades around Ren. Hits everything close. Keyboard: E."],
   lantern: ["🏮", "Lantern", "Tap the glowing button to light the lantern and end the chapter."],
@@ -6468,7 +6850,9 @@ function control(cx, cy, r, kind, cooldown = 0, locked = false) {
           ? "burst"
           : kind === "skill3"
             ? "dash"
-            : "potion";
+            : kind === "skill4" || kind === "skill5" || kind === "skill6"
+              ? kind
+              : "potion";
   ctx.save();
   ctx.globalAlpha = locked ? 0.35 : 0.92;
   ctx.shadowColor = attackStyle ? "#f8ad39" : "#f33b44";
@@ -6479,7 +6863,19 @@ function control(cx, cy, r, kind, cooldown = 0, locked = false) {
   ctx.fill();
   ctx.shadowBlur = 0;
   const image = buttonArt[key];
-  if (image && image.complete && image.naturalWidth) {
+  if (kind === "skill4" || kind === "skill5" || kind === "skill6") {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.9, 0, Math.PI * 2);
+    ctx.clip();
+    const bg = ctx.createRadialGradient(cx, cy - r * 0.3, r * 0.1, cx, cy, r);
+    bg.addColorStop(0, "#2a2233");
+    bg.addColorStop(1, "#0b0d14");
+    ctx.fillStyle = bg;
+    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+    drawSkillIcon4(kind === "skill4" ? "flame" : kind === "skill5" ? "parry" : "spirit", cx, cy, r * 0.9);
+    ctx.restore();
+  } else if (image && image.complete && image.naturalWidth) {
     const ir = r * 0.9;
     ctx.save();
     ctx.beginPath();
@@ -6541,6 +6937,9 @@ function drawControls() {
   if (unlocked.crescent) control(TOUCH.skill1.x, TOUCH.skill1.y, TOUCH.skill1.r, "skill1", hero.skill1 / 4.5, hero.mp < 20);
   if (unlocked.super) control(TOUCH.skill2.x, TOUCH.skill2.y, TOUCH.skill2.r, "skill2", hero.skill2 / 9, hero.mp < 35);
   if (unlocked.dash) control(TOUCH.skill3.x, TOUCH.skill3.y, TOUCH.skill3.r, "skill3", hero.skill3 / 1.1, hero.mp < 10);
+  if (unlocked.flame) control(TOUCH.skill4.x, TOUCH.skill4.y, TOUCH.skill4.r, "skill4", (hero.skill4 || 0) / SKILL4.flame.cd, hero.mp < SKILL4.flame.mp);
+  if (unlocked.parry) control(TOUCH.skill5.x, TOUCH.skill5.y, TOUCH.skill5.r, "skill5", (hero.skill5 || 0) / SKILL4.parry.cd, hero.mp < SKILL4.parry.mp);
+  if (unlocked.spirit) control(TOUCH.skill6.x, TOUCH.skill6.y, TOUCH.skill6.r, "skill6", (hero.skill6 || 0) / SKILL4.spirit.cd, hero.mp < SKILL4.spirit.mp);
   const p = TOUCH.potion;
   control(p.x, p.y, p.r, "potion", 0, hero.potions <= 0);
   ctx.save();
@@ -6599,12 +6998,15 @@ function pointerDown(e) {
   } catch (err) {}
   const p = coords(e);
   const pad = 10 * U;
-  const buttons = stage === "village" ? [] : [["attack", null], ["skill1", skill1], ["skill2", skill2], ["skill3", dash], ["potion", potion]];
+  const buttons = stage === "village" ? [] : [["attack", null], ["skill1", skill1], ["skill2", skill2], ["skill3", dash], ["skill4", skillFlame], ["skill5", skillParry], ["skill6", skillSpirit], ["potion", potion]];
   for (const [key, cb] of buttons) {
     const b = TOUCH[key];
     if (key === "skill1" && !unlocked.crescent) continue;
     if (key === "skill2" && !unlocked.super) continue;
     if (key === "skill3" && !unlocked.dash) continue;
+    if (key === "skill4" && !unlocked.flame) continue;
+    if (key === "skill5" && !unlocked.parry) continue;
+    if (key === "skill6" && !unlocked.spirit) continue;
     if (hitCircle(p.x, p.y, b.x, b.y, b.r + pad)) {
       if (key === "attack" && stage === "field") {
         input.attackHold = true;
@@ -6700,6 +7102,9 @@ document.addEventListener("keydown", (e) => {
       else if (e.code === "KeyE") skill2();
       else if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyL") dash();
       else if (e.code === "KeyF") potion();
+      else if (e.code === "KeyR") skillFlame();
+      else if (e.code === "KeyC") skillParry();
+      else if (e.code === "KeyV") skillSpirit();
     }
     if (e.code === "KeyI" || e.code === "KeyB" || e.code === "Tab") showPanel("inventory");
     else if (e.code === "KeyK") showPanel("skills");
