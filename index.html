@@ -1628,7 +1628,27 @@ const HIT_KEYS = [
 function lerp(a, b, t) {
   return a + (b - a) * t;
 }
+// A pose is valid when every field of the template is present and finite. Anything else (a NaN from a bad blend,
+// a missing field on a carried pose) would make the canvas skip transforms and collapse Ren into a folded stack.
+const POSE_TEMPLATE = P({});
+function poseOK(p) {
+  if (!p || typeof p !== "object") return false;
+  for (const k in POSE_TEMPLATE) {
+    const v = p[k];
+    if (Array.isArray(POSE_TEMPLATE[k])) {
+      if (!Array.isArray(v) || !Number.isFinite(v[0]) || !Number.isFinite(v[1])) return false;
+    } else if (!Number.isFinite(v)) return false;
+  }
+  return true;
+}
+// a pose that is always safe to draw: the pose itself when valid, else the standing idle
+function safePose(p) {
+  return poseOK(p) ? p : IDLE_KEYS[0];
+}
 function mixPose(A, B, t) {
+  if (!poseOK(A)) A = poseOK(B) ? B : IDLE_KEYS[0];
+  if (!poseOK(B)) B = A;
+  if (!Number.isFinite(t)) t = 0;
   const o = {};
   for (const k in A) o[k] = Array.isArray(A[k]) ? [lerp(A[k][0], B[k][0], t), lerp(A[k][1], B[k][1], t)] : lerp(A[k], B[k], t);
   return o;
@@ -1676,17 +1696,23 @@ function rigBlade(p, x, y, face, S) {
 }
 function drawPart(img, name, x, y, a) {
   const pt = RIG_PARTS[name];
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(a)) return; // never let a bad number skip a transform
   rc().save();
-  rc().translate(x, y);
-  rc().rotate(a);
-  rc().drawImage(img, pt.r[0], pt.r[1], pt.r[2], pt.r[3], -pt.p[0], -pt.p[1], pt.r[2], pt.r[3]);
-  rc().restore();
+  try {
+    rc().translate(x, y);
+    rc().rotate(a);
+    rc().drawImage(img, pt.r[0], pt.r[1], pt.r[2], pt.r[3], -pt.p[0], -pt.p[1], pt.r[2], pt.r[3]);
+  } finally {
+    rc().restore();
+  }
 }
 // secondary motion: the scarf lags behind the body (set once per frame from Ren's vertical motion)
 let scarfSway = 0,
   scarfPrevLift = 0,
   scarfVel = 0;
 function updateScarfSway(lift, dt) {
+  if (!Number.isFinite(lift)) lift = 0;
+  if (!Number.isFinite(scarfSway) || !Number.isFinite(scarfVel) || !Number.isFinite(scarfPrevLift)) (scarfSway = 0), (scarfVel = 0), (scarfPrevLift = 0);
   const v = (lift - scarfPrevLift) / Math.max(dt, 1e-4);
   scarfPrevLift = lift;
   scarfVel += (v - scarfVel) * Math.min(1, dt * 9);
@@ -1699,7 +1725,9 @@ function drawScarfTail(img, x, y, p) {
     n = 10,
     sw = pt.r[2] / n;
   const base = lerp(1.25, 0.12, p.tail) - p.lean * D2R * 0.6 + scarfSway * 0.05;
+  if (!Number.isFinite(base) || !Number.isFinite(x) || !Number.isFinite(y)) return;
   rc().save();
+  try {
   rc().translate(x, y);
   rc().rotate(base);
   rc().scale(0.78, 0.85);
@@ -1708,18 +1736,32 @@ function drawScarfTail(img, x, y, p) {
     const wave = Math.sin(time * (6 + 6 * p.tail) - i * 0.8) * (4 + 14 * k) * (0.4 + p.tail) + scarfSway * k * k * 9;
     rc().drawImage(img, pt.r[0] + i * sw, pt.r[1], sw + 1, pt.r[3], i * sw - pt.p[0], -pt.p[1] + wave, sw + 1, pt.r[3]);
   }
-  rc().restore();
+  } finally {
+    rc().restore();
+  }
 }
 const FAR_ARM_KICK = 16,
   FAR_ARM_HANG = 24,
   FAR_ARM_DX = 14,
   FAR_ARM_DY = -2;
+// Public entry: validates the pose and keeps the canvas state balanced even if a part fails to draw.
 function drawRig(p, x, y, face, S, opt = {}) {
   if (!rigImg.complete || !rigImg.naturalWidth) return;
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(S)) return;
+  p = safePose(p);
+  rc().save();
+  try {
+    drawRigBody(p, x, y, face, S, opt);
+  } catch (e) {
+    // a failed part must never leave Ren half drawn with a leaked transform
+  } finally {
+    rc().restore();
+  }
+}
+function drawRigBody(p, x, y, face, S, opt) {
   const dark = rigDarkImg() || rigImg;
   const img = opt.ghost ? dark : rigImg;
   const r = solveRig(p);
-  rc().save();
   rc().translate(x, y);
   // spin hit: a quick horizontal squash through 0 reads as a full turn
   const fx = p.flip > 0.02 ? Math.cos(p.flip * Math.PI * 2) : 1;
@@ -1732,18 +1774,18 @@ function drawRig(p, x, y, face, S, opt = {}) {
   // the far arm is offset toward his back so it peeks out from behind the torso (reads as two arms, not one)
   if (opt.farArm !== "skip") {
     rc().save();
+    try {
     // hanging straight (crossover keys) is where the arm would vanish behind the torso: push it further back there
     rc().translate(FAR_ARM_DX + FAR_ARM_HANG * Math.max(0, 1 - Math.abs(A[1].a1) / 34), FAR_ARM_DY);
     // ...and kick the arm back a little so it never lines up exactly behind the near arm
     const kick = FAR_ARM_KICK * Math.max(0, 1 - Math.abs(A[1].a1) / 34) * D2R;
     drawPart(far, "armU", r.sh[0], r.sh[1], A[1].a1 * D2R - kick);
     drawPart(far, "armL", A[1].j[0], A[1].j[1], A[1].a2 * D2R - kick);
-    rc().restore();
+    } finally {
+      rc().restore();
+    }
   }
-  if (opt.farArm === "only") {
-    rc().restore();
-    return;
-  }
+  if (opt.farArm === "only") return;
   if (!opt.noTail) drawScarfTail(img, r.nk[0] + 18, r.nk[1] + 10, p);
   drawPart(far, "legU", RIG.hip[0], RIG.hip[1], L[1].a1 * D2R);
   drawPart(far, "legL", L[1].j[0], L[1].j[1], L[1].a2 * D2R);
@@ -1767,7 +1809,6 @@ function drawRig(p, x, y, face, S, opt = {}) {
   }
   drawPart(img, "armU", r.sh[0], r.sh[1], A[0].a1 * D2R);
   drawPart(img, "armL", A[0].j[0], A[0].j[1], A[0].a2 * D2R);
-  rc().restore();
 }
 
 // Ground distance per full run cycle (rig px): the planted near foot travels back from contact (key 0)
@@ -3807,7 +3848,23 @@ function hitPose(d, el2, from) {
   return followPose(K[2], K[3], clamp((el2 - h - 0.09) / Math.max(0.05, d.dur - h - 0.09), 0, 1));
 }
 // returns { pose, mode, key, sx, sy, smear }
+// Validated entry point: if anything upstream produced a bad pose, scale or carried pose, drop it and stand Ren in the idle pose.
 function renRigState() {
+  if (hero.rigFrom && !poseOK(hero.rigFrom)) hero.rigFrom = null;
+  if (hero.lastPose && !poseOK(hero.lastPose)) hero.lastPose = null;
+  if (!Number.isFinite(hero.stride)) hero.stride = 0;
+  const st = renRigStateRaw();
+  if (!poseOK(st.pose)) {
+    hero.rigFrom = null;
+    hero.lastPose = null;
+    st.pose = IDLE_KEYS[0];
+  }
+  if (!Number.isFinite(st.sx) || st.sx <= 0.2) st.sx = 1;
+  if (!Number.isFinite(st.sy) || st.sy <= 0.2) st.sy = 1;
+  if (!Number.isFinite(st.smear)) st.smear = 0;
+  return st;
+}
+function renRigStateRaw() {
   const st = { mode: "idle", key: -1, sx: 1, sy: 1, smear: 0 };
   const from = hero.rigFrom || IDLE_KEYS[0];
   if (hero.hurt > 0) return Object.assign(st, { pose: POSE_HURT, mode: "hurt" });
@@ -3838,7 +3895,8 @@ function renRigState() {
   }
   if (hero.walk) {
     const S = renScale();
-    const ph = (hero.stride || 0) / (rigStride() * S);
+    let ph = (hero.stride || 0) / (rigStride() * S);
+    if (!Number.isFinite(ph)) ph = 0;
     const run = cyclePose(RUN_KEYS, ph);
     const key = Math.floor((((ph % 1) + 1) % 1) * 8);
     const t = hero.walkT || 0;
